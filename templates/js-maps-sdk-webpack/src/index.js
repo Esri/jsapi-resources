@@ -8,6 +8,7 @@ import "@arcgis/charts-components/components/arcgis-chart";
 import "@esri/calcite-components/components/calcite-shell";
 import "@esri/calcite-components/components/calcite-navigation";
 import "@esri/calcite-components/components/calcite-navigation-logo";
+import "./index.css";
 
 // Optional: If you're loading secure web maps
 // import { configureOAuth } from "./auth/configureOAuth.js";
