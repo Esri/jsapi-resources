@@ -1,55 +1,19 @@
 import path from "path";
-import { fileURLToPath } from "url";
-
-import HtmlWebPackPlugin from "html-webpack-plugin";
-import MiniCssExtractPlugin from "mini-css-extract-plugin";
-import TerserPlugin from "terser-webpack-plugin";
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 const config = {
-  entry: {
-    index: ["./src/index.css", "./src/index.js"],
-  },
-  node: false,
-  optimization: {
-    minimizer: [new TerserPlugin({ extractComments: false })],
-  },
+  context: import.meta.dirname,
+  entry: "./public/index.html",
   output: {
-    path: path.join(__dirname, "dist"),
-    chunkFilename: "chunks/[id].js",
+    path: path.join(import.meta.dirname, "dist"),
+    chunkFilename: "chunks/[contenthash:base64url:16].js",
     publicPath: "",
     clean: true,
   },
   devServer: {
     static: {
-      directory: path.join(__dirname, "dist"),
+      directory: path.join(import.meta.dirname, "dist"),
     },
-    compress: true,
   },
-  module: {
-    rules: [
-      {
-        test: /\.css$/,
-        use: [MiniCssExtractPlugin.loader, "css-loader"],
-      },
-    ],
-  },
-  plugins: [
-    new HtmlWebPackPlugin({
-      title: "ArcGIS Maps SDK for JavaScript Webpack template",
-      template: "./public/index.html",
-      filename: "./index.html",
-      chunksSortMode: "none",
-      inlineSource: ".(css)$",
-      scriptLoading: "module",
-    }),
-    new MiniCssExtractPlugin({
-      filename: "[name].[chunkhash].css",
-      chunkFilename: "[id].css",
-    }),
-  ],
 };
 
 export default config;
